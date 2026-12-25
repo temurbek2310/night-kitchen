@@ -4,6 +4,8 @@ An interactive 3D recipe scrapbook, written entirely in code with HTML, CSS and 
 model or video files: the food photographs and stickers are small three.js still lifes rendered when the page
 loads, and the paper, tapes, tickets and fabrics are drawn on canvases.
 
+**[Open the live demo](https://temurbek2310.github.io/night-kitchen/)**
+
 ## Run it
 
 Open `index.html` in a browser. No build step or server is needed.
