@@ -1,0 +1,37 @@
+:root{--bg:#2f1911;--ink:#dccab8;--hi:#fbeedd;--line:rgba(205,170,140,.42);--gold:#f0d06a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:500 18px/1.2 'Cormorant Garamond',Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:hover{color:var(--hi)}
+button:focus-visible{outline:1px solid var(--gold);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+body.down #stage{cursor:grabbing}
+body[data-mode=stick] #stage{cursor:default}
+#title{position:fixed;top:11px;right:19px;text-align:center;pointer-events:none}
+#title h1{margin:0;font:italic 500 28px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--hi);white-space:nowrap}
+#hint{margin:2px auto 0;font-size:15.5px;line-height:18px}
+body[data-mode=stick] #title{width:158px;right:22px}
+#tools{position:fixed;left:14px;top:109px;width:61px;padding:15px 0;border:1px solid var(--line);border-radius:31px;display:flex;flex-direction:column;background:rgba(47,25,17,.55)}
+#tools button{height:44.6px}
+#tools button[aria-pressed=true],#cats button[aria-pressed=true]{color:var(--hi);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#tray{position:fixed;left:95px;right:197px;top:12px;height:106px;border:1px solid rgba(205,170,140,.2);border-radius:14px;background:rgba(18,7,3,.82);padding:8px 15px 6px}
+#cats{display:flex;justify-content:safe center;gap:16px;font-size:15.5px;height:28px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+#cats button{flex:none;padding:0 1px}
+#cats .add{color:var(--gold)}
+#thumbs{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:62px;align-items:center}
+#thumbs button{flex:none;width:50.5px;height:52px;display:grid;place-items:center;touch-action:pan-x;border-radius:6px;cursor:grab}
+#thumbs button:hover{background:rgba(255,230,200,.09)}
+#thumbs canvas{max-width:48px;max-height:48px;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#edit{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:18px;border:1px solid rgba(205,170,140,.25);border-radius:20px;background:rgba(18,7,3,.85);padding:0 18px;font-size:15.5px;white-space:nowrap;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+#edit button{height:35px;flex:none}
+#float{position:fixed;left:0;top:0;pointer-events:none;z-index:5;transition:width .16s,height .16s;filter:drop-shadow(2px 6px 6px rgba(20,5,0,.5))}
+#loading{position:fixed;right:20px;bottom:16px;font-style:italic;font-size:16px;transition:opacity .6s;pointer-events:none}
+@media(max-width:760px),(max-height:480px){
+  #tools{left:50%;top:auto;bottom:10px;transform:translateX(-50%);flex-direction:row;width:auto;max-width:calc(100vw - 16px);padding:0 10px;overflow-x:auto;scrollbar-width:none}
+  #tools button{padding:0 9px;min-width:34px;height:44px;flex:none}
+  #tray{left:8px;right:8px;top:8px}#cats{justify-content:flex-start}
+  body[data-mode=stick] #title{display:none}
+  #title{right:14px}#title h1{font-size:24px}
+  #edit{bottom:62px}#loading{bottom:62px;right:14px}
+}
