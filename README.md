@@ -117,3 +117,7 @@ Download the repository and open `index.html`. There is nothing to install or bu
 ## Credits
 
 Built with [three.js](https://threejs.org) (MIT licence). Set in Cormorant Garamond, Cedarville Cursive, Crimson Text and Besley (SIL Open Font License).
+
+## Licence
+
+The code is available under the [MIT License](LICENSE). Three.js and the typefaces keep their own licences.
